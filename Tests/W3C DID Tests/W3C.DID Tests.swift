@@ -14,6 +14,13 @@ struct `W3C.DID Tests` {
         #expect(throws: W3C.DID.Error.self) { try W3C.DID(text) }
     }
 
+    @Test(arguments: [
+        ("", W3C.DID.Error.scheme), ("plc:a", .scheme), ("did", .method), ("did:", .method), ("did::a", .method), ("did:plc", .identifier), ("did:plc:", .identifier),
+    ])
+    func `a refusal names the first part that is missing or wrong`(text: String, error: W3C.DID.Error) {
+        #expect(throws: error) { try W3C.DID(text) }
+    }
+
     @Test
     func `the method and the identifier are the parts of the DID`() throws {
         let did = try W3C.DID("did:web:example.com:user:alice")

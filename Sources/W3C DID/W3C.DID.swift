@@ -7,10 +7,10 @@ extension W3C {
         public let identifier: String
 
         public init(_ text: some StringProtocol) throws(W3C.DID.Error) {
-            var parts = String(text).utf8.split(separator: UInt8(ascii: ":"), maxSplits: 2, omittingEmptySubsequences: false)[...]
-            guard parts.count == 3, parts.popFirst()?.elementsEqual("did".utf8) == true else { throw .scheme }
-            guard let method = parts.popFirst(), !method.isEmpty, method.allSatisfy(Self.isMethod) else { throw .method }
-            guard let identifier = parts.popFirst(), Self.isIdentifier(identifier) else { throw .identifier }
+            var parts = String(text).utf8.split(separator: UInt8(ascii: ":"), maxSplits: 2, omittingEmptySubsequences: false).makeIterator()
+            guard parts.next()?.elementsEqual("did".utf8) == true else { throw .scheme }
+            guard let method = parts.next(), !method.isEmpty, method.allSatisfy(Self.isMethod) else { throw .method }
+            guard let identifier = parts.next(), Self.isIdentifier(identifier) else { throw .identifier }
             self.method = String(decoding: method, as: UTF8.self)
             self.identifier = String(decoding: identifier, as: UTF8.self)
         }
