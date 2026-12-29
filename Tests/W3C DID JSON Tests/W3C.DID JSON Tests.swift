@@ -11,7 +11,7 @@
         func `a DID is a JSON string`() throws {
             let did = try W3C.DID.coder.parse(json: .string("did:plc:abc"))
             #expect(did.description == "did:plc:abc")
-            #expect(W3C.DID.serialize(did).value.string == "did:plc:abc")
+            #expect(try W3C.DID.serialize(did).value.string == "did:plc:abc")
         }
 
         @Test
