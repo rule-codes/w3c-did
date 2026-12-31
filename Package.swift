@@ -24,13 +24,13 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/form", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
     ],
     targets: [
         .target(
             name: "W3C DID",
             dependencies: [
-                .product(name: "W3C", package: "w3c")
+                .product(name: "W3C", package: "w3c-publications")
             ]
         ),
         .target(
